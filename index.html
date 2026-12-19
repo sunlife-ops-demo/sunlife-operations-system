@@ -145,7 +145,7 @@ main{padding:25px;max-width:1500px;width:100%;margin:0 auto}.page-head{display:f
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, getDoc, addDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyCVSTXAmpaXyqNdR2ujc4wZUkvFcEqUP0",authDomain:"sunlife-operations-system.firebaseapp.com",projectId:"sunlife-operations-system",storageBucket:"sunlife-operations-system.firebasestorage.app",messagingSenderId:"292456002067",appId:"1:292456002067:web:c12d88be174ecc9441c5e6",measurementId:"G-E2PCDT7ZQJ"};
+const firebaseConfig={apiKey:"AIzaSyCVSTXAmpyXlqNdR2ujc4wZUkvFcEqUPa0",authDomain:"sunlife-operations-system.firebaseapp.com",projectId:"sunlife-operations-system",storageBucket:"sunlife-operations-system.firebasestorage.app",messagingSenderId:"292456002067",appId:"1:292456002067:web:c12d88be174ecc9441c5e6",measurementId:"G-E2PCDT7ZQJ"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const state={user:null,data:{},map:null,markers:[],userMarker:null,selectedBranch:null,mapReady:false};
 const collections={customers:"customers",requests:"serviceRequests",branches:"branches",finance:"financialRecords",logistics:"logisticsTasks",documents:"documents",applications:"applications",claims:"claims",users:"users",activity:"activityLogs",inventory:"inventoryItems",pos:"posTransactions",supply:"supplyRequests",staff:"staffRecords",quality:"qualityRecords"};
