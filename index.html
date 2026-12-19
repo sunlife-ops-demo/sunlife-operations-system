@@ -1,29 +1,491 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sun Life | Integrated Operations Management System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun Life | Operations Management System</title>
 <style>
-:root{--navy:#082b4c;--gold:#d8ad48;--cream:#f7f4ec;--ink:#18334b}*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;color:var(--ink);background:#fff}header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:20px;letter-spacing:.4px}nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}.hero{padding:65px 7%;background:linear-gradient(110deg,#082b4c,#174e70);color:white}.hero small{color:#f2d78d;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,48px);max-width:680px;margin:14px 0}.hero p{max-width:600px;line-height:1.7;color:#e4edf2}.btn{border:0;background:var(--gold);color:#102d43;padding:12px 19px;border-radius:5px;font-weight:bold;cursor:pointer}.section{padding:35px 7%}.section h2{color:var(--navy)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{border:1px solid #e4e8eb;border-radius:10px;padding:20px;background:white;box-shadow:0 3px 12px #092b4c0b}.card h3{margin-top:0;color:var(--navy)}.muted{color:#667985;line-height:1.5}.quick{background:var(--cream)}.hidden{display:none!important}.panel{padding:25px 7%;background:#f7f9fa;min-height:65vh}.topline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{background:#e7edf1;border:0;padding:10px 14px;border-radius:5px;cursor:pointer}.tabs button.active{background:var(--navy);color:white}.module{display:none}.module.active{display:block}.module input,.module select{padding:10px;border:1px solid #ccd5db;border-radius:5px;margin:5px 5px 5px 0;max-width:100%}table{border-collapse:collapse;width:100%;margin-top:14px;background:white}td,th{padding:11px;border-bottom:1px solid #e5e9ec;text-align:left;font-size:14px}th{background:#eef2f4}.login{max-width:380px;margin:30px auto;padding:25px;background:white;border:1px solid #e1e6e9;border-radius:10px}.login input{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #ccd5db;border-radius:5px}footer{padding:22px 7%;background:#082b4c;color:#dce6ed;font-size:13px}.notice{background:#fff4d7;padding:12px;border-left:4px solid var(--gold);font-size:13px;line-height:1.5}
-</style></head>
+:root{--navy:#082b4c;--gold:#d8ad48;--cream:#f7f4ec;--ink:#18334b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:20px}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{padding:65px 7%;background:linear-gradient(110deg,#082b4c,#174e70);color:white}
+.hero small{color:#f2d78d;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,5vw,48px);max-width:680px}
+.hero p{max-width:600px;line-height:1.7;color:#e4edf2}
+.btn{border:0;background:var(--gold);color:#102d43;padding:12px 19px;border-radius:5px;font-weight:bold;cursor:pointer;margin:4px}
+.section{padding:35px 7%}
+.section h2{color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{border:1px solid #e4e8eb;border-radius:10px;padding:20px;background:white;box-shadow:0 3px 12px #092b4c0b}
+.card h3{margin-top:0;color:var(--navy)}
+.muted{color:#667985;line-height:1.5}
+.quick{background:var(--cream)}
+.hidden{display:none!important}
+.panel{padding:25px 5%;background:#f7f9fa;min-height:65vh}
+.topline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{background:#e7edf1;border:0;padding:10px 14px;border-radius:5px;cursor:pointer}
+.tabs button.active{background:var(--navy);color:white}
+.module{display:none}
+.module.active{display:block}
+.module input,.module select{padding:10px;border:1px solid #ccd5db;border-radius:5px;margin:5px 5px 5px 0;max-width:100%}
+table{border-collapse:collapse;width:100%;margin-top:14px;background:white}
+td,th{padding:11px;border-bottom:1px solid #e5e9ec;text-align:left;font-size:14px}
+th{background:#eef2f4}
+.table-wrap{overflow-x:auto}
+.login{max-width:390px;margin:30px auto;padding:25px;background:white;border:1px solid #e1e6e9;border-radius:10px}
+.login input{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #ccd5db;border-radius:5px}
+footer{padding:22px 7%;background:#082b4c;color:#dce6ed;font-size:13px}
+.notice{background:#fff4d7;padding:12px;border-left:4px solid var(--gold);font-size:13px;line-height:1.5;margin:15px 0}
+.status{font-size:14px;margin:10px 0;color:#31536b}
+.error{color:#a33}
+.success{color:#176b40}
+</style>
+</head>
 <body>
-<header><strong>SUN LIFE <span style="color:#e7c66f">●</span></strong><nav><a href="#services">Services</a><a href="#about">About</a><a href="#help">Help</a><a href="#" onclick="showLogin();return false">Administrator</a></nav></header>
-<main id="home"><section class="hero"><small>PLAN TODAY. BUILD TOMORROW.</small><h1>A brighter future starts with the right plan.</h1><p>Explore helpful services and discover how organized operations can support better customer service and efficient business processes.</p><button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore services</button></section>
-<section class="section quick"><h2>How can we help you?</h2><div class="cards"><div class="card"><h3>Explore plans</h3><p class="muted">Learn about planning options and customer support services.</p></div><div class="card"><h3>Client services</h3><p class="muted">Find assistance and follow up on general inquiries.</p></div><div class="card"><h3>Find an advisor</h3><p class="muted">Connect with a representative for guidance.</p></div></div></section>
-<section class="section" id="services"><h2>Our services</h2><div class="cards"><div class="card"><h3>Customer Care</h3><p class="muted">Customer inquiries and service support.</p></div><div class="card"><h3>Financial Planning</h3><p class="muted">Sample financial summaries and reports.</p></div><div class="card"><h3>Operations</h3><p class="muted">Workflow, logistics, and records coordination.</p></div></div></section>
-<section class="section" id="about"><h2>About this system</h2><p class="muted">A student-created academic prototype demonstrating an integrated operations management system concept.</p></section>
-<section class="section" id="help"><h2>Need assistance?</h2><p class="muted">For this demonstration, use the administrator login to explore the sample modules.</p><button class="btn" onclick="showLogin()">Administrator login</button></section></main>
-<section id="loginArea" class="section hidden"><div class="login"><h2>Administrator Login</h2><p class="muted">Demo access only</p><input id="username" placeholder="Username" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button class="btn" onclick="login()">Log in</button><p id="loginMsg" style="color:#a33"></p><button onclick="showHome()" style="border:0;background:none;color:#345;cursor:pointer">Back to homepage</button></div></section>
-<section id="dashboard" class="panel hidden"><div class="topline"><div><h2>Operations Dashboard</h2><p class="muted">Sun Life Integrated Operations Management System</p></div><button class="btn" onclick="logout()">Log out</button></div><div class="notice"><b>Academic demo only:</b> This is not an official Sun Life platform and is not affiliated with or endorsed by Sun Life. Use fictional sample information only. Data is stored in this browser only.</div>
-<div class="tabs"><button class="active" onclick="openModule('customers',this)">Customer</button><button onclick="openModule('finance',this)">Financial Reports</button><button onclick="openModule('logistics',this)">Logistics</button><button onclick="openModule('mapping',this)">Mapping</button><button onclick="openModule('warehouse',this)">Warehousing</button><button onclick="openModule('production',this)">Production</button><button onclick="openModule('management',this)">Management</button></div>
-<div id="customers" class="module active"><h3>Customer Management</h3><input id="cname" placeholder="Sample customer name"><input id="cinquiry" placeholder="Inquiry"><button class="btn" onclick="addRow('customersTable',['cname','cinquiry'])">Add record</button><table id="customersTable"><tr><th>Customer</th><th>Inquiry</th></tr></table></div>
-<div id="finance" class="module"><h3>Financial Reports</h3><p class="muted">Illustrative figures only; not actual company financial data.</p><div class="cards"><div class="card"><h3>₱125,000</h3><p class="muted">Sample income</p></div><div class="card"><h3>₱48,000</h3><p class="muted">Sample expenses</p></div><div class="card"><h3>₱77,000</h3><p class="muted">Sample net amount</p></div></div></div>
-<div id="logistics" class="module"><h3>Logistics</h3><input id="litem" placeholder="Internal request"><input id="ldest" placeholder="Department / destination"><button class="btn" onclick="addRow('logisticsTable',['litem','ldest'])">Add request</button><table id="logisticsTable"><tr><th>Request</th><th>Destination</th></tr></table></div>
-<div id="mapping" class="module"><h3>Mapping / Workflow</h3><p class="muted">Application workflow overview (not live GPS tracking).</p><ol><li>Customer inquiry received</li><li>Information review</li><li>Application processing</li><li>Status update and customer support</li></ol></div>
-<div id="warehouse" class="module"><h3>Digital Warehousing</h3><p class="muted">Document index demonstration only. Do not upload confidential documents or real customer information.</p><input id="wdoc" placeholder="Sample document title"><select id="wtype"><option>General form</option><option>Operations report</option><option>Training material</option></select><button class="btn" onclick="addRow('warehouseTable',['wdoc','wtype'])">Add index</button><table id="warehouseTable"><tr><th>Document title</th><th>Type</th></tr></table></div>
-<div id="production" class="module"><h3>Production / Application Processing</h3><input id="papp" placeholder="Sample application ID"><select id="pstatus"><option>Received</option><option>Under review</option><option>For follow-up</option><option>Completed (demo)</option></select><button class="btn" onclick="addRow('productionTable',['papp','pstatus'])">Add application</button><table id="productionTable"><tr><th>Sample ID</th><th>Status</th></tr></table></div>
-<div id="management" class="module"><h3>Management / Staff Directory</h3><input id="mstaff" placeholder="Fictional staff name"><input id="mrole" placeholder="Role / department"><button class="btn" onclick="addRow('managementTable',['mstaff','mrole'])">Add staff</button><table id="managementTable"><tr><th>Staff</th><th>Role</th></tr></table></div>
-</section><footer>Student academic prototype • Sample data only • Not an official Sun Life website.</footer>
-<script>
-function showLogin(){document.getElementById('home').classList.add('hidden');document.getElementById('loginArea').classList.remove('hidden');document.getElementById('dashboard').classList.add('hidden');window.scrollTo(0,0)}function showHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('loginArea').classList.add('hidden');window.scrollTo(0,0)}function login(){if(document.getElementById('username').value==='admin'&&document.getElementById('password').value==='SunLife2026!'){document.getElementById('loginArea').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('loginMsg').textContent='';loadAll();window.scrollTo(0,0)}else document.getElementById('loginMsg').textContent='Incorrect demo username or password.'}function logout(){document.getElementById('dashboard').classList.add('hidden');showHome()}function openModule(id,btn){document.querySelectorAll('.module').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}function addRow(tableId,ids){let vals=ids.map(id=>document.getElementById(id).value.trim());if(vals.some(v=>!v)){alert('Please complete the fields.');return}let table=document.getElementById(tableId),tr=table.insertRow();vals.forEach(v=>{let td=tr.insertCell();td.textContent=v});let key='sunlife_'+tableId;let data=JSON.parse(localStorage.getItem(key)||'[]');data.push(vals);localStorage.setItem(key,JSON.stringify(data));ids.forEach(id=>document.getElementById(id).value='')}function loadAll(){['customersTable','logisticsTable','warehouseTable','productionTable','managementTable'].forEach(id=>{let data=JSON.parse(localStorage.getItem('sunlife_'+id)||'[]');let table=document.getElementById(id);while(table.rows.length>1)table.deleteRow(1);data.forEach(vals=>{let tr=table.insertRow();vals.forEach(v=>tr.insertCell().textContent=v)})})}
-</script></body></html>
+
+<header>
+<strong>SUN LIFE <span style="color:#e7c66f">●</span></strong>
+<nav>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#help">Help</a>
+<a href="#" onclick="showLogin();return false">Administrator</a>
+</nav>
+</header>
+
+<main id="home">
+<section class="hero">
+<small>PLAN TODAY. BUILD TOMORROW.</small>
+<h1>A brighter future starts with the right plan.</h1>
+<p>Explore helpful services and discover how organized operations can support better customer service and efficient business processes.</p>
+<button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore services</button>
+</section>
+
+<section class="section quick">
+<h2>How can we help you?</h2>
+<div class="cards">
+<div class="card"><h3>Explore plans</h3><p class="muted">Learn about planning options and customer support services.</p></div>
+<div class="card"><h3>Client services</h3><p class="muted">Find assistance and follow up on general inquiries.</p></div>
+<div class="card"><h3>Find an advisor</h3><p class="muted">Connect with a representative for guidance.</p></div>
+</div>
+</section>
+
+<section class="section" id="services">
+<h2>Our services</h2>
+<div class="cards">
+<div class="card"><h3>Customer Care</h3><p class="muted">Customer inquiries and service support.</p></div>
+<div class="card"><h3>Financial Planning</h3><p class="muted">Sample financial summaries and reports.</p></div>
+<div class="card"><h3>Operations</h3><p class="muted">Workflow, logistics, and records coordination.</p></div>
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>About this system</h2>
+<p class="muted">A student-created academic prototype demonstrating an integrated operations management system concept.</p>
+</section>
+
+<section class="section" id="help">
+<h2>Need assistance?</h2>
+<p class="muted">For this demonstration, use the administrator login to explore the sample modules.</p>
+<button class="btn" onclick="showLogin()">Administrator login</button>
+</section>
+</main>
+
+<section id="loginArea" class="section hidden">
+<div class="login">
+<h2>Administrator Login</h2>
+<p class="muted">Sign in using your registered Firebase account.</p>
+<input id="email" type="email" placeholder="Administrator email" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" id="loginBtn" onclick="login()">Log in</button>
+<p id="loginMsg" class="status"></p>
+<button onclick="showHome()" style="border:0;background:none;color:#345;cursor:pointer">Back to homepage</button>
+</div>
+</section>
+
+<section id="dashboard" class="panel hidden">
+<div class="topline">
+<div>
+<h2>Operations Dashboard</h2>
+<p class="muted">Sun Life Integrated Operations Management System</p>
+<p id="signedIn" class="status"></p>
+</div>
+<button class="btn" onclick="logout()">Log out</button>
+</div>
+
+<div class="notice">
+<b>Academic demo only:</b> This is not an official Sun Life platform and is not affiliated with or endorsed by Sun Life. Use fictional sample information only. Financial figures and workflows are illustrative.
+</div>
+<p id="systemMsg" class="status">Connecting to database...</p>
+
+<div class="tabs">
+<button class="active" onclick="openModule('customers',this)">Customer</button>
+<button onclick="openModule('finance',this)">Financial Reports</button>
+<button onclick="openModule('logistics',this)">Logistics</button>
+<button onclick="openModule('mapping',this)">Mapping</button>
+<button onclick="openModule('warehouse',this)">Warehousing</button>
+<button onclick="openModule('production',this)">Production</button>
+<button onclick="openModule('management',this)">Management</button>
+</div>
+
+<div id="customers" class="module active">
+<h3>Customer Management</h3>
+<input id="cname" placeholder="Fictional customer name">
+<input id="cemail" type="email" placeholder="Sample email">
+<input id="cinquiry" placeholder="Inquiry">
+<button class="btn" onclick="addCustomer()">Add customer</button>
+<div class="table-wrap"><table id="customersTable">
+<tr><th>Customer</th><th>Email</th><th>Inquiry</th></tr>
+</table></div>
+</div>
+
+<div id="finance" class="module">
+<h3>Financial Reports</h3>
+<p class="muted">Illustrative records only. Not actual company financial data.</p>
+<div class="cards">
+<div class="card"><h3 id="totalIncome">₱0.00</h3><p class="muted">Sample income</p></div>
+<div class="card"><h3 id="totalExpense">₱0.00</h3><p class="muted">Sample expenses</p></div>
+<div class="card"><h3 id="netAmount">₱0.00</h3><p class="muted">Sample net amount</p></div>
+</div>
+<div class="table-wrap"><table id="financeTable">
+<tr><th>Transaction</th><th>Type</th><th>Amount</th><th>Status</th></tr>
+</table></div>
+</div>
+
+<div id="logistics" class="module">
+<h3>Logistics and Internal Coordination</h3>
+<input id="ltask" placeholder="Internal task or request">
+<input id="ldest" placeholder="Department / destination">
+<select id="lpriority"><option>Normal</option><option>High</option><option>Urgent</option></select>
+<button class="btn" onclick="addLogistics()">Add request</button>
+<div class="table-wrap"><table id="logisticsTable">
+<tr><th>Task</th><th>Destination</th><th>Priority</th><th>Status</th></tr>
+</table></div>
+</div>
+
+<div id="mapping" class="module">
+<h3>Branch Directory and Mapping</h3>
+<p class="muted">Branch records will be displayed here once verified branch information is added to the database. No invented branch locations or live GPS tracking are used.</p>
+<input id="branchSearch" placeholder="Search branch or city" oninput="filterBranches()">
+<div class="table-wrap"><table id="branchesTable">
+<tr><th>Branch</th><th>City</th><th>Status</th></tr>
+</table></div>
+</div>
+
+<div id="warehouse" class="module">
+<h3>Digital Warehousing</h3>
+<p class="muted">Document index only. This version stores document details, not actual uploaded files. Never enter confidential information.</p>
+<input id="wdoc" placeholder="Sample document title">
+<select id="wtype">
+<option>General form</option>
+<option>Operations report</option>
+<option>Training material</option>
+</select>
+<button class="btn" onclick="addDocument()">Add index</button>
+<div class="table-wrap"><table id="warehouseTable">
+<tr><th>Document</th><th>Type</th><th>Verification</th></tr>
+</table></div>
+</div>
+
+<div id="production" class="module">
+<h3>Application Processing</h3>
+<input id="papp" placeholder="Sample application ID">
+<select id="pstatus">
+<option>Received</option>
+<option>Under review</option>
+<option>For follow-up</option>
+<option>Completed (demo)</option>
+</select>
+<button class="btn" onclick="addApplication()">Add application</button>
+<div class="table-wrap"><table id="productionTable">
+<tr><th>Application ID</th><th>Status</th></tr>
+</table></div>
+</div>
+
+<div id="management" class="module">
+<h3>Management / Staff Directory</h3>
+<p class="muted">Displays staff records already entered in the database. Adding a directory record does not create a Firebase login account.</p>
+<div class="table-wrap"><table id="managementTable">
+<tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr>
+</table></div>
+</div>
+</section>
+
+<footer>Student academic prototype • Fictional sample data only • Not an official Sun Life website.</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+ getFirestore, doc, getDoc, collection, addDoc, getDocs,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCVSTXAmpyXlqNdR2ujc4wZUkvFcEqUPa0",
+ authDomain: "sunlife-operations-system.firebaseapp.com",
+ projectId: "sunlife-operations-system",
+ storageBucket: "sunlife-operations-system.firebasestorage.app",
+ messagingSenderId: "292456002067",
+ appId: "1:292456002067:web:c12d88be174ecc9441c5e6",
+ measurementId: "G-E2PCDT7ZQJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const money = value => "₱" + Number(value || 0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function message(text, type="status") {
+ $("systemMsg").textContent = text;
+ $("systemMsg").className = type;
+}
+
+function addCell(row,value) {
+ const cell = row.insertCell();
+ cell.textContent = value ?? "";
+}
+
+function makeRow(tableId, values) {
+ const table = $(tableId);
+ const row = table.insertRow();
+ values.forEach(value => addCell(row,value));
+}
+
+function clearRows(tableId) {
+ const table = $(tableId);
+ while(table.rows.length > 1) table.deleteRow(1);
+}
+
+window.showLogin = function() {
+ $("home").classList.add("hidden");
+ $("loginArea").classList.remove("hidden");
+ $("dashboard").classList.add("hidden");
+ window.scrollTo(0,0);
+};
+
+window.showHome = function() {
+ $("home").classList.remove("hidden");
+ $("loginArea").classList.add("hidden");
+ $("dashboard").classList.add("hidden");
+ window.scrollTo(0,0);
+};
+
+window.openModule = function(id,btn) {
+ document.querySelectorAll(".module").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+};
+
+async function verifyAdmin(user) {
+ const userDoc = await getDoc(doc(db,"users","USR-001"));
+ if(!userDoc.exists()) throw new Error("Administrator profile not found.");
+
+ const profile = userDoc.data();
+ if(profile.authUid !== user.uid ||
+    profile.role !== "administrator" ||
+    profile.accountStatus !== "Active") {
+   throw new Error("This account is not authorized as the primary administrator.");
+ }
+ return profile;
+}
+
+window.login = async function() {
+ const email = $("email").value.trim();
+ const password = $("password").value;
+ if(!email || !password) {
+   $("loginMsg").textContent = "Enter your email and password.";
+   return;
+ }
+
+ $("loginBtn").disabled = true;
+ $("loginMsg").textContent = "Signing in...";
+
+ try {
+   const result = await signInWithEmailAndPassword(auth,email,password);
+   await verifyAdmin(result.user);
+   $("loginMsg").textContent = "";
+ } catch(error) {
+   $("loginMsg").textContent = error.message;
+   if(auth.currentUser) await signOut(auth);
+ } finally {
+   $("loginBtn").disabled = false;
+ }
+};
+
+window.logout = async function() {
+ await signOut(auth);
+ showHome();
+};
+
+onAuthStateChanged(auth, async user => {
+ if(!user) {
+   $("dashboard").classList.add("hidden");
+   return;
+ }
+
+ try {
+   const profile = await verifyAdmin(user);
+   $("home").classList.add("hidden");
+   $("loginArea").classList.add("hidden");
+   $("dashboard").classList.remove("hidden");
+   $("signedIn").textContent = "Signed in: " + (profile.fullName || user.email);
+   message("Connected to Firebase. Loading records...");
+   await loadAll();
+   message("Database connected. Records loaded.","success");
+   window.scrollTo(0,0);
+ } catch(error) {
+   message("Access verification failed: " + error.message,"error");
+   await signOut(auth);
+   showLogin();
+ }
+});
+
+async function loadCollection(name) {
+ const snapshot = await getDocs(collection(db,name));
+ return snapshot.docs.map(d=>({id:d.id,...d.data()}));
+}
+
+async function loadAll() {
+ await Promise.all([
+   loadCustomers(),
+   loadFinance(),
+   loadLogistics(),
+   loadBranches(),
+   loadDocuments(),
+   loadApplications(),
+   loadStaff()
+ ]);
+}
+
+async function loadCustomers() {
+ clearRows("customersTable");
+ const records = await loadCollection("customers");
+ records.forEach(r=>makeRow("customersTable",[r.fullName,r.email,r.inquiry || r.status || ""]));
+}
+
+async function loadFinance() {
+ clearRows("financeTable");
+ const records = await loadCollection("financialRecords");
+ let income=0, expense=0;
+ records.forEach(r=>{
+   const amount=Number(r.amount)||0;
+   const type=String(r.transactionType||"").toLowerCase();
+   if(type.includes("income") || type.includes("payment")) income+=amount;
+   if(type.includes("expense")) expense+=amount;
+   makeRow("financeTable",[r.transactionType || "Record",r.currency || "PHP",money(amount),r.status || ""]);
+ });
+ $("totalIncome").textContent=money(income);
+ $("totalExpense").textContent=money(expense);
+ $("netAmount").textContent=money(income-expense);
+}
+
+async function loadLogistics() {
+ clearRows("logisticsTable");
+ const records = await loadCollection("logisticsTasks");
+ records.forEach(r=>makeRow("logisticsTable",[r.taskName,r.destination || r.branchId,r.priority,r.status]));
+}
+
+let branchRecords=[];
+async function loadBranches() {
+ clearRows("branchesTable");
+ branchRecords=await loadCollection("branches");
+ renderBranches(branchRecords);
+}
+function renderBranches(records) {
+ clearRows("branchesTable");
+ records.forEach(r=>makeRow("branchesTable",[r.branchName,r.city,r.status]));
+}
+window.filterBranches=function() {
+ const term=$("branchSearch").value.toLowerCase();
+ renderBranches(branchRecords.filter(r=>
+   String(r.branchName||"").toLowerCase().includes(term) ||
+   String(r.city||"").toLowerCase().includes(term)
+ ));
+};
+
+async function loadDocuments() {
+ clearRows("warehouseTable");
+ const records=await loadCollection("documents");
+ records.forEach(r=>makeRow("warehouseTable",[r.documentName,r.documentType,r.verificationStatus]));
+}
+
+async function loadApplications() {
+ clearRows("productionTable");
+ const records=await loadCollection("applications");
+ records.forEach(r=>makeRow("productionTable",[r.applicationId,r.status]));
+}
+
+async function loadStaff() {
+ clearRows("managementTable");
+ const records=await loadCollection("users");
+ records.forEach(r=>makeRow("managementTable",[r.fullName,r.email,r.role,r.accountStatus]));
+}
+
+async function saveRecord(collectionName,data) {
+ data.createdAt=serverTimestamp();
+ await addDoc(collection(db,collectionName),data);
+}
+
+window.addCustomer=async function() {
+ const name=$("cname").value.trim();
+ const email=$("cemail").value.trim();
+ const inquiry=$("cinquiry").value.trim();
+ if(!name || !email || !inquiry) return alert("Complete all customer fields.");
+ try {
+   await saveRecord("customers",{fullName:name,email,inquiry,status:"New"});
+   $("cname").value=$("cemail").value=$("cinquiry").value="";
+   await loadCustomers();
+   message("Customer record saved.","success");
+ } catch(e){message("Could not save customer: "+e.message,"error");}
+};
+
+window.addLogistics=async function() {
+ const taskName=$("ltask").value.trim();
+ const destination=$("ldest").value.trim();
+ const priority=$("lpriority").value;
+ if(!taskName || !destination) return alert("Complete all logistics fields.");
+ try {
+   await saveRecord("logisticsTasks",{taskName,destination,priority,status:"Pending"});
+   $("ltask").value=$("ldest").value="";
+   await loadLogistics();
+   message("Logistics request saved.","success");
+ } catch(e){message("Could not save request: "+e.message,"error");}
+};
+
+window.addDocument=async function() {
+ const documentName=$("wdoc").value.trim();
+ const documentType=$("wtype").value;
+ if(!documentName) return alert("Enter a document title.");
+ try {
+   await saveRecord("documents",{documentName,documentType,verificationStatus:"Pending"});
+   $("wdoc").value="";
+   await loadDocuments();
+   message("Document index saved.","success");
+ } catch(e){message("Could not save document: "+e.message,"error");}
+};
+
+window.addApplication=async function() {
+ const applicationId=$("papp").value.trim();
+ const status=$("pstatus").value;
+ if(!applicationId) return alert("Enter a sample application ID.");
+ try {
+   await saveRecord("applications",{applicationId,status});
+   $("papp").value="";
+   await loadApplications();
+   message("Application record saved.","success");
+ } catch(e){message("Could not save application: "+e.message,"error");}
+};
+</script>
+</body>
+</html>
