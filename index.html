@@ -44,6 +44,7 @@ footer{padding:22px 7%;background:#082b4c;color:#dce6ed;font-size:13px}
 .status{font-size:14px;margin:10px 0;color:#31536b}
 .error{color:#a33}
 .success{color:#176b40}
+button:disabled{opacity:.6;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -243,9 +244,12 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-const money = value => "₱" + Number(value || 0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const money = value => "₱" + Number(value || 0).toLocaleString("en-PH",{
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+});
 
-function message(text, type="status") {
+function message(text,type="status") {
  $("systemMsg").textContent = text;
  $("systemMsg").className = type;
 }
@@ -255,7 +259,7 @@ function addCell(row,value) {
  cell.textContent = value ?? "";
 }
 
-function makeRow(tableId, values) {
+function makeRow(tableId,values) {
  const table = $(tableId);
  const row = table.insertRow();
  values.forEach(value => addCell(row,value));
@@ -289,20 +293,28 @@ window.openModule = function(id,btn) {
 
 async function verifyAdmin(user) {
  const userDoc = await getDoc(doc(db,"users","USR-001"));
- if(!userDoc.exists()) throw new Error("Administrator profile not found.");
+
+ if(!userDoc.exists()) {
+   throw new Error("Administrator profile not found: users/USR-001.");
+ }
 
  const profile = userDoc.data();
+
  if(profile.authUid !== user.uid ||
     profile.role !== "administrator" ||
     profile.accountStatus !== "Active") {
-   throw new Error("This account is not authorized as the primary administrator.");
+   throw new Error("Account details do not match the primary administrator profile.");
  }
+
  return profile;
 }
 
+/* Login: authentication only.
+   Administrator verification is handled by onAuthStateChanged below. */
 window.login = async function() {
  const email = $("email").value.trim();
  const password = $("password").value;
+
  if(!email || !password) {
    $("loginMsg").textContent = "Enter your email and password.";
    return;
@@ -312,12 +324,10 @@ window.login = async function() {
  $("loginMsg").textContent = "Signing in...";
 
  try {
-   const result = await signInWithEmailAndPassword(auth,email,password);
-   await verifyAdmin(result.user);
-   $("loginMsg").textContent = "";
+   await signInWithEmailAndPassword(auth,email,password);
+   $("loginMsg").textContent = "Signed in. Checking administrator access...";
  } catch(error) {
-   $("loginMsg").textContent = error.message;
-   if(auth.currentUser) await signOut(auth);
+   $("loginMsg").textContent = "Login failed: " + error.message;
  } finally {
    $("loginBtn").disabled = false;
  }
@@ -328,26 +338,44 @@ window.logout = async function() {
  showHome();
 };
 
-onAuthStateChanged(auth, async user => {
+/* Authentication and database loading have separate error handling. */
+onAuthStateChanged(auth,async user => {
  if(!user) {
    $("dashboard").classList.add("hidden");
    return;
  }
 
  try {
+   $("loginMsg").textContent = "Checking administrator access...";
+
    const profile = await verifyAdmin(user);
+
    $("home").classList.add("hidden");
    $("loginArea").classList.add("hidden");
    $("dashboard").classList.remove("hidden");
-   $("signedIn").textContent = "Signed in: " + (profile.fullName || user.email);
-   message("Connected to Firebase. Loading records...");
-   await loadAll();
-   message("Database connected. Records loaded.","success");
-   window.scrollTo(0,0);
+
+   $("signedIn").textContent =
+     "Signed in: " + (profile.fullName || user.email);
+
  } catch(error) {
-   message("Access verification failed: " + error.message,"error");
+   $("loginMsg").textContent =
+     "Administrator verification failed: " + error.message;
+
    await signOut(auth);
    showLogin();
+   return;
+ }
+
+ try {
+   message("Administrator verified. Loading records...");
+
+   await loadAll();
+
+   message("Database connected. Records loaded.","success");
+   window.scrollTo(0,0);
+
+ } catch(error) {
+   message("Database loading failed: " + error.message,"error");
  }
 });
 
@@ -356,35 +384,54 @@ async function loadCollection(name) {
  return snapshot.docs.map(d=>({id:d.id,...d.data()}));
 }
 
+/* Identifies which collection cannot be loaded. */
+async function loadStep(label,callback) {
+ try {
+   await callback();
+ } catch(error) {
+   throw new Error(label + ": " + error.message);
+ }
+}
+
 async function loadAll() {
- await Promise.all([
-   loadCustomers(),
-   loadFinance(),
-   loadLogistics(),
-   loadBranches(),
-   loadDocuments(),
-   loadApplications(),
-   loadStaff()
- ]);
+ await loadStep("Customers collection",loadCustomers);
+ await loadStep("Financial records collection",loadFinance);
+ await loadStep("Logistics tasks collection",loadLogistics);
+ await loadStep("Branches collection",loadBranches);
+ await loadStep("Documents collection",loadDocuments);
+ await loadStep("Applications collection",loadApplications);
+ await loadStep("Users collection",loadStaff);
 }
 
 async function loadCustomers() {
  clearRows("customersTable");
  const records = await loadCollection("customers");
- records.forEach(r=>makeRow("customersTable",[r.fullName,r.email,r.inquiry || r.status || ""]));
+ records.forEach(r=>makeRow("customersTable",[
+   r.fullName,r.email,r.inquiry || r.status || ""
+ ]));
 }
 
 async function loadFinance() {
  clearRows("financeTable");
  const records = await loadCollection("financialRecords");
- let income=0, expense=0;
+
+ let income=0,expense=0;
+
  records.forEach(r=>{
    const amount=Number(r.amount)||0;
    const type=String(r.transactionType||"").toLowerCase();
+
    if(type.includes("income") || type.includes("payment")) income+=amount;
    if(type.includes("expense")) expense+=amount;
-   makeRow("financeTable",[r.transactionType || "Record",r.currency || "PHP",money(amount),r.status || ""]);
+
+   makeRow("financeTable",[
+     r.transactionType || "Record",
+     r.currency || "PHP",
+     money(amount),
+     r.status || ""
+   ]);
  });
+
  $("totalIncome").textContent=money(income);
  $("totalExpense").textContent=money(expense);
  $("netAmount").textContent=money(income-expense);
@@ -392,22 +439,34 @@ async function loadFinance() {
 
 async function loadLogistics() {
  clearRows("logisticsTable");
- const records = await loadCollection("logisticsTasks");
- records.forEach(r=>makeRow("logisticsTable",[r.taskName,r.destination || r.branchId,r.priority,r.status]));
+ const records=await loadCollection("logisticsTasks");
+
+ records.forEach(r=>makeRow("logisticsTable",[
+   r.taskName,
+   r.destination || r.branchId,
+   r.priority,
+   r.status
+ ]));
 }
 
 let branchRecords=[];
+
 async function loadBranches() {
  clearRows("branchesTable");
  branchRecords=await loadCollection("branches");
  renderBranches(branchRecords);
 }
+
 function renderBranches(records) {
  clearRows("branchesTable");
- records.forEach(r=>makeRow("branchesTable",[r.branchName,r.city,r.status]));
+ records.forEach(r=>makeRow("branchesTable",[
+   r.branchName,r.city,r.status
+ ]));
 }
+
 window.filterBranches=function() {
  const term=$("branchSearch").value.toLowerCase();
+
  renderBranches(branchRecords.filter(r=>
    String(r.branchName||"").toLowerCase().includes(term) ||
    String(r.city||"").toLowerCase().includes(term)
@@ -417,19 +476,28 @@ window.filterBranches=function() {
 async function loadDocuments() {
  clearRows("warehouseTable");
  const records=await loadCollection("documents");
- records.forEach(r=>makeRow("warehouseTable",[r.documentName,r.documentType,r.verificationStatus]));
+
+ records.forEach(r=>makeRow("warehouseTable",[
+   r.documentName,r.documentType,r.verificationStatus
+ ]));
 }
 
 async function loadApplications() {
  clearRows("productionTable");
  const records=await loadCollection("applications");
- records.forEach(r=>makeRow("productionTable",[r.applicationId,r.status]));
+
+ records.forEach(r=>makeRow("productionTable",[
+   r.applicationId,r.status
+ ]));
 }
 
 async function loadStaff() {
  clearRows("managementTable");
  const records=await loadCollection("users");
- records.forEach(r=>makeRow("managementTable",[r.fullName,r.email,r.role,r.accountStatus]));
+
+ records.forEach(r=>makeRow("managementTable",[
+   r.fullName,r.email,r.role,r.accountStatus
+ ]));
 }
 
 async function saveRecord(collectionName,data) {
@@ -441,50 +509,106 @@ window.addCustomer=async function() {
  const name=$("cname").value.trim();
  const email=$("cemail").value.trim();
  const inquiry=$("cinquiry").value.trim();
- if(!name || !email || !inquiry) return alert("Complete all customer fields.");
+
+ if(!name || !email || !inquiry) {
+   return alert("Complete all customer fields.");
+ }
+
  try {
-   await saveRecord("customers",{fullName:name,email,inquiry,status:"New"});
-   $("cname").value=$("cemail").value=$("cinquiry").value="";
+   await saveRecord("customers",{
+     fullName:name,
+     email,
+     inquiry,
+     status:"New"
+   });
+
+   $("cname").value="";
+   $("cemail").value="";
+   $("cinquiry").value="";
+
    await loadCustomers();
    message("Customer record saved.","success");
- } catch(e){message("Could not save customer: "+e.message,"error");}
+
+ } catch(error) {
+   message("Could not save customer: "+error.message,"error");
+ }
 };
 
 window.addLogistics=async function() {
  const taskName=$("ltask").value.trim();
  const destination=$("ldest").value.trim();
  const priority=$("lpriority").value;
- if(!taskName || !destination) return alert("Complete all logistics fields.");
+
+ if(!taskName || !destination) {
+   return alert("Complete all logistics fields.");
+ }
+
  try {
-   await saveRecord("logisticsTasks",{taskName,destination,priority,status:"Pending"});
-   $("ltask").value=$("ldest").value="";
+   await saveRecord("logisticsTasks",{
+     taskName,
+     destination,
+     priority,
+     status:"Pending"
+   });
+
+   $("ltask").value="";
+   $("ldest").value="";
+
    await loadLogistics();
    message("Logistics request saved.","success");
- } catch(e){message("Could not save request: "+e.message,"error");}
+
+ } catch(error) {
+   message("Could not save request: "+error.message,"error");
+ }
 };
 
 window.addDocument=async function() {
  const documentName=$("wdoc").value.trim();
  const documentType=$("wtype").value;
- if(!documentName) return alert("Enter a document title.");
+
+ if(!documentName) {
+   return alert("Enter a document title.");
+ }
+
  try {
-   await saveRecord("documents",{documentName,documentType,verificationStatus:"Pending"});
+   await saveRecord("documents",{
+     documentName,
+     documentType,
+     verificationStatus:"Pending"
+   });
+
    $("wdoc").value="";
+
    await loadDocuments();
    message("Document index saved.","success");
- } catch(e){message("Could not save document: "+e.message,"error");}
+
+ } catch(error) {
+   message("Could not save document: "+error.message,"error");
+ }
 };
 
 window.addApplication=async function() {
  const applicationId=$("papp").value.trim();
  const status=$("pstatus").value;
- if(!applicationId) return alert("Enter a sample application ID.");
+
+ if(!applicationId) {
+   return alert("Enter a sample application ID.");
+ }
+
  try {
-   await saveRecord("applications",{applicationId,status});
+   await saveRecord("applications",{
+     applicationId,
+     status
+   });
+
    $("papp").value="";
+
    await loadApplications();
    message("Application record saved.","success");
- } catch(e){message("Could not save application: "+e.message,"error");}
+
+ } catch(error) {
+   message("Could not save application: "+error.message,"error");
+ }
 };
 </script>
 </body>
